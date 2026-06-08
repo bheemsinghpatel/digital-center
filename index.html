@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bheem Singh Patel | Official Digital & Banking Services Portal</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Top Alert Bar */
+        .top-alert {
+            background: #b45309;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Header Navigation */
+        header {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #f59e0b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header .logo-main {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f59e0b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header .logo-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .status-indicator {
+            background: rgba(22, 163, 74, 0.2);
+            color: #4ade80;
+            border: 1px solid #22c55e;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Hero Banner Section */
+        .hero-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
+                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-section p {
+            font-size: 19px;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 35px auto;
+        }
+
+        .action-btn {
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 14px 32px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #d97706;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+        }
+
+        /* Main Grid Area */
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 25px;
+        }
+
+        .section-header {
+            text-align: center;
+            font-size: 32px;
+            color: #0f172a;
+            margin-bottom: 45px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #f59e0b;
+            margin: 12px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .service-panel {
+            background: #ffffff;
+            border-radius: 6px;
+            border-top: 5px solid #0f172a;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-panel:hover {
+            transform: translateY(-4px);
+            border-top-color: #f59e0b;
+        }
+
+        .service-panel h3 {
+            color: #0f172a;
+            font-size: 21px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #475569;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #16a34a;
+            font-weight: 900;
+        }
+
+        /* Information Compliance Panel */
+        .info-panel {
+            background: #f0f7ff;
+            border-left: 5px solid #2563eb;
+            padding: 25px;
+            margin: 50px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-panel h4 {
+            color: #1e40af;
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .info-panel p {
+            color: #1e3a8a;
+            font-size: 15px;
+        }
+
+        /* Hub Contact Panel */
+        .hub-footer-panel {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 45px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .hub-footer-panel h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .contact-cell {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .contact-cell span {
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-cell p, .contact-cell a {
+            font-size: 16px;
+            color: #0f172a;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .contact-cell a:hover {
+            color: #2563eb;
+        }
+
+        /* Footer Copyright */
+        footer {
+            background: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer p strong {
+            color: #94a3b8;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 32px; }
+            .hero-section p { font-size: 16px; }
+            .contact-grid { flex-direction: column; gap: 20px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Bar -->
+    <div class="top-alert">
+        Compliance Notice: Guidelines ke anusar sabhi portal verifications seamlessly process kiye jaate hain.
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-main">Bheem Singh Patel</div>
+            <div class="logo-sub">Digital Solutions Hub</div>
+        </div>
+        <div class="status-indicator">
+            <span class="status-dot"></span> Authorized Service Center
+        </div>
+    </header>
+
+    <!-- Hero Content -->
+    <section class="hero-section">
+        <h1>Digital Services & Financial Systems Specialist</h1>
+        <p>Sarkari welfare portals aur customized banking correspondent processes ko efficiently handle karne ke liye ek matr surakshit platform.</p>
+        <a href="#services-hub" class="action-btn">Kendra Ki Sevaayein Dekhein</a>
+    </section>
+
+    <!-- Main Dynamic Core -->
+    <div class="main-container">
+        
+        <h2 class="section-header" id="services-hub">Core Domain Matrices</h2>
+        
+        <div class="services-grid">
+            <!-- Segment 1 -->
+            <div class="service-panel">
+                <h3>Financial & BC Systems</h3>
+                <ul class="service-list">
+                    <li>Aadhaar Enabled Payment System (AEPS) core processes</li>
+                    <li>Dynamic Account Opening and Management workflows</li>
+                    <li>Secure Micro ATM & instant liquidity solutions</li>
+                    <li>Direct Money Transfer (DMT) protocols</li>
+                </ul>
+            </div>
+
+            <!-- Segment 2 -->
+            <div class="service-panel">
+                <h3>Government Portal Verifications</h3>
+                <ul class="service-list">
+                    <li>Ayushman Bharat (PM-JAY) implementation matrices</li>
+                    <li>Samagra ID documentation structure and updates</li>
+                    <li>Form 93 compliance integration for PAN procedures</li>
+                    <li>All G2C (Government-to-Citizen) online system forms</li>
+                </ul>
+            </div>
+
+            <!-- Segment 3 -->
+            <div class="service-panel">
+                <h3>Technical & Admin Audits</h3>
+                <ul class="service-list">
+                    <li>Administrative verification and document matching</li>
+                    <li>Digital portal configuration and diagnostics</li>
+                    <li>Hardware status check and local terminal management</li>
+                    <li>Structured documentation and communication formats</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Compliance Check -->
+        <div class="info-panel">
+            <h4>Operational Guideline Alignment</h4>
+            <p>Humare center par execute hone wali sabhi transactional aur identity management activities transparent and completely compliant format me run ki jaati hain.</p>
+        </div>
+
+        <!-- Authorized Info Desk -->
+        <div class="hub-footer-panel">
+            <h2>Connect with the Helpdesk</h2>
+            <p>Aap kisi bhi documentation process ya server operations support ke liye seedhe sampark kar sakte hain.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-cell">
+                    <span>Digital Interface</span>
+                    <p><a href="https://instagram.com/bheemsingh_4213" target="_blank">@bheemsingh_4213 (Instagram)</a></p>
+                </div>
+                <div class="contact-cell">
+                    <span>Center Availability</span>
+                    <p>Monday - Saturday | 10:00 AM - 06:00 PM</p>
+                </div>
+                <div class="contact-cell">
+                    <span>Operation Type</span>
+                    <p>Verified Systems Desk</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Legal Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>Bheem Singh Patel</strong> | Operational Business Systems Manager. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
